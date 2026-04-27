@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나이 및 학점 확인</title>
+</head>
+<body>
+     <h1>나이 및 학점 확인 프로그램</h1>
+     
+     <label>나이: </label>
+     <input type="number" id="age" placeholder="나이를 입력하세요">
+     <button onclick="ageFuc()">나이 확인</button>
+     <div id="result"></div>
+     
+     <hr>
+
+     <label>점수: </label>
+     <input type="number" id="jumsu" placeholder="점수를 입력하세요">
+     <button onclick="gradeFuc()">학점 확인</button>
+     <div id="result2"></div>
+
+     <script>
+        // 나이 확인 함수
+        function ageFuc(){
+            let age = Number(document.getElementById("age").value);
+            let pandan = ""; 
+
+            if(age >= 60){
+                pandan = "노인";
+            } else if(age >= 40 && age <= 59) {
+                pandan = "중년";
+            } else if(age >= 20 && age <= 39) {
+                pandan ="청년";
+            } else {
+                pandan = "미성년자";
+            }
+            
+            document.getElementById("result").innerHTML = `당신의 나이는 ${age}살이고 ${pandan}입니다.`;
+        }
+
+        // 학점 확인 함수 (새로 만든 부분)
+        function gradeFuc(){
+            let jumsu = Number(document.getElementById("jumsu").value);
+            let hakjum = "";
+
+            if(jumsu >= 90){
+                hakjum = "A";
+            } else if(jumsu >= 80){
+                hakjum = "B";
+            } else if(jumsu >= 70){
+                hakjum = "C";
+            } else if(jumsu >= 60){
+                hakjum = "D";
+            } else {
+                hakjum = "F";
+            }
+
+            document.getElementById("result2").innerHTML = `${jumsu}점은 ${hakjum}학점입니다.`;
+        }
+     </script>
+</body>
+</html>

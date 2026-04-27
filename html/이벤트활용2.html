@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul id="todoList">
+ <li data-id="1">할 일 1 <button class="delete">삭제</button></li>
+ <li data-id="2">할 일 2 <button class="delete">삭제</button></li>
+ <li data-id="3">할 일 3 <button class="delete">삭제</button></li>
+</ul>
+<button id="addTodo">할 일 추가</button>
+
+<script>
+const todoList = document.getElementById('todoList');
+const addTodo = document.getElementById('addTodo');
+let todoCount = 3;
+
+/ 이벤트 위임: 부모 요소에서 모든 삭제 버튼 이벤트 처리
+todoList.addEventListener('click', (event) => {
+ if (event.target.classList.contains('delete')) {
+ const li = event.target.parentElement;
+ const todoId = li.dataset.id;
+
+ if (confirm(`할 일 ${todoId}를 삭제하시겠습니까?`)) {
+ li.remove();
+ }
+ }
+});
+
+// 새로운 할 일 추가 (이벤트 리스너 재등록 불필요!)
+addTodo.addEventListener('click', () => {
+ todoCount++;
+ const newTodo = document.createElement('li');
+ newTodo.dataset.id = todoCount;
+ newTodo.innerHTML = `할 일 ${todoCount} <button class="delete">삭제</button>`;
+ todoList.appendChild(newTodo);
+});
+</script>
+</body>
+</html>

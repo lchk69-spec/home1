@@ -1,0 +1,19 @@
+// 안전한 계산기 만들기
+function 안전한나누기(a, b) {
+ try {
+ if (b === 0) {
+ throw new Error("0으로 나눌 수 없습니다!");
+ }
+
+ let result = a / b;
+ console.log(`${a} ÷ ${b} = ${result}`);
+ return result;
+
+ } catch (error) {
+ console.log("에러가 발생했습니다:", error.message);
+ return null;
+
+ } finally {
+ console.log("계산 작업이 완료되었습니다.");
+ }
+}

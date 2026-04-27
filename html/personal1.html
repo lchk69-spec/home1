@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개인 1차 프로젝트</title>
+    <link rel="stylesheet" href="../css/personal1.css"> 
+</head>
+<body>     <section class="page s1">
+            </section>
+    
+    <section class="page s2">
+            </section>
+    <section class="page s3"></section>
+        <section class="page s11"></section>
+    <section class="page video-page">
+         <video class="bg-video" id="myVideo">         <source src="../video/초기 시퀀스_2.mp4"
+        type="video/mp4" />
+        브라우저가 Video를 지원하지 않습니다.
+     </video>
+     <div class="video-controls">
+        <button id="playBtn"> ▶ play </button>
+        <button id="pauseBtn"> ❚❚ pause </button>         <button id="replayBtn"> ↻ replay </button>      </div>
+    </section>
+    <script>
+       const video = document.getElementById('myVideo'); // HTML ID 수정에 맞춰 변경 없음
+      document.getElementById("playBtn").addEventListener("click", () => {
+    video.play();
+  });
+
+  document.getElementById("pauseBtn").addEventListener("click", () => { // 스펠링 수정된 ID 사용
+    video.pause();
+  });
+
+  document.getElementById("replayBtn").addEventListener("click", () => { // 스펠링 수정된 ID 사용
+    video.currentTime = 0;
+    video.play();
+  });
+    </script>
+</body>
+</html>

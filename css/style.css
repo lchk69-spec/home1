@@ -1,0 +1,256 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "pretendard", sans-serif;
+}
+body {
+    background: #f5f7fb;
+    color: #222;
+}
+
+.Navbar {
+    position: fixed;
+    width: 100%;
+    top: 0px;
+    background: white;
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+    z-index: 1000;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-inner > a {
+    text-decoration: none;
+    color: #111;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 18px;
+}
+.point-color {
+    color: bisque;
+}
+
+.Menu a {
+    margin-left: 28px;
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.Menu a:hover {
+    color: #2563eb;
+}
+
+.Hero {
+    padding-top: 140px;
+    padding-bottom: 100px;
+    text-align: center;
+}
+
+.hero-inner {
+    max-width: 800px;
+}
+
+.badge {
+    display: inline-block;
+    background: #e7efff;
+    color: #2563eb;
+    padding: 8px 16px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+}
+
+.Hero h1 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    display: inline-block;
+    margin: 10px;
+}
+
+.primary {
+    background: black;
+    color: white;
+}
+
+.secondary {
+    background: white;
+    border: 1px solid #ddd;
+}
+
+.about {
+  padding: 80px 0;
+}
+
+.about-grid {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.about img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  display: block;
+}
+
+.about-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 30px;
+  box-sizing: border-box;
+  border-radius: 0 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; 
+}
+
+.about-content h2,
+.about-content p {
+  color: #fff;
+  margin: 0;
+}
+
+.card-box {
+  display: flex;
+  gap: 10px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  width: 100%;
+}
+
+.card h4,
+.card p {
+  color: #fff;
+  margin: 0 0 5px 0;
+}
+
+/* 포트폴리오 */
+.portfolio {
+  padding: 80px 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* 포트폴리오 링크 태그 스타일 초기화 */
+.portfolio-a {
+  text-decoration: none;
+  color: inherit; /* 원래 글자 색상 유지 */
+  display: block; /* a 태그가 카드 전체 크기를 감싸도록 설정 */
+}
+
+.portfolio-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.3s;
+  height: 100%; /* 카드가 같은 높이를 유지하도록 설정 */
+}
+
+.portfolio-card:hover {
+  transform: translateY(-20px);
+}
+
+.portfolio-card img {
+  width: 100%;
+  display: block;
+}
+
+.portfolio-card h3 {
+  padding: 15px 10px 5px;
+  text-align: center;
+}
+
+.portfolio-card p {
+  padding: 5px 10px 15px;
+  text-align: center;
+  color: #666;
+}
+
+/* ai */
+.ai {
+    background: #111;
+    color: white;
+    padding: 80px 0;
+}
+
+.ai-card {
+    background: #222;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.ai-card a {
+    text-decoration: none;
+    color: white;
+}
+
+.container h2 {
+  text-align: center; 
+  padding-bottom: 30px;
+}
+
+/* Contact */
+.Contact {
+  padding: 80px 0; /* 위아래 여백 80px로 통일 */
+  background: white; /* Contact 섹션만 흰색 배경으로 분리감 줌 */
+}
+
+.contact-align-center {
+  text-align: center;
+}
+
+.Contact p {
+  margin-bottom: 30px; /* 버튼과 글씨 사이 간격 추가 */
+  color: #666;
+}
+
+.character-box {
+    position: fixed;     /* 화면에 고정 */
+    bottom: 20px;        /* 바닥에서 20px 위 */
+    right: 20px;         /* 오른쪽에서 20px 옆 */
+    width: 400px;        /* 캐릭터 박스 크기 (원하는 대로 조절) */
+    height: 400px;
+    z-index: 9999;       /* 메뉴보다 무조건 위에 보이게 */
+    pointer-events: none; /* 캐릭터 박스 때문에 뒷부분 클릭 안되는 것 방지 */
+}
+
+spline-viewer {
+    width: 100%;
+    height: 100%;
+}

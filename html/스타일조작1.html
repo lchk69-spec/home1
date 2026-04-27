@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title>할 일 목록 - 제거 기능</title>
+ <style>
+ .todo-item {
+ padding: 10px;
+ margin: 5px 0;
+ border: 1px solid #ddd;
+ border-radius: 5px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ }
+ .delete-btn {
+ background-color: #ff4444;
+ color: white;
+ border: none;
+ padding: 5px 10px;
+ border-radius: 3px;
+ cursor: pointer;
+ }
+ .move-btn {
+ background-color: #3879f3;
+ color: white;
+ border: none;
+ padding: 5px 10px;
+ border-radius: 3px;
+ cursor: pointer;
+ }
+ </style>
+</head>
+<body>
+ <h2>할 일 목록</h2>
+ <div id="todoList">
+ <div class="todo-item" id="todo1">
+ <span>JavaScript 공부하기</span>
+ <button class="delete-btn" onclick="deleteTodo('todo1')">삭제</button>
+   <button class="move-btn" onclick="moveUp('todo1')">앞으로 이동</button>
+  <button class="move-btn" onclick="moveDown('todo1')">뒤로 이동</button>
+ </div>
+ <div class="todo-item" id="todo2">
+ <span>DOM 조작 연습하기</span>
+ <button class="delete-btn" onclick="deleteTodo('todo2')">삭제</button>
+   <button class="move-btn" onclick="moveUp('todo2')">앞으로 이동</button>
+  <button class="move-btn" onclick="moveDown('todo2')">뒤로 이동</button>
+ </div>
+ <div class="todo-item" id="todo3">
+ <span>프로젝트 완성하기</span>
+ <button class="delete-btn" onclick="deleteTodo('todo3')">삭제</button>
+  <button class="move-btn" onclick="moveUp('todo3')">앞으로 이동</button>
+  <button class="move-btn" onclick="moveDown('todo3')">뒤로 이동</button>
+ </div>
+ </div>
+ <script>
+   const moveUp = (todoId)=>{
+     const todoEle=document.getElementById(todoId);
+     const preEle = todoEle.previousElementSibling;
+     if( preEle ){
+         todoEle.parentNode.insertBefore(todoEle, preEle);
+     }
+
+   }
+   const moveDown = (todoId)=>{
+     const todoEle=document.getElementById(todoId);
+     const nextEle = todoEle.nextElementSibling;
+     if( nextEle ){
+         todoEle.parentNode.insertBefore(nextEle, todoEle);
+     }
+   }
+   const deleteTodo = ( todoId )=>{
+       const todoEle = document.getElementById(todoId);
+       if( todoEle ){
+           todoEle.remove();
+     } 
+   }
+  
+
+ </script>
+ </body>
+ </html>

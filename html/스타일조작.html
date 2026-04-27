@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스타일 조작</title>
+</head>
+<body>
+    <button id="toggleBtn">색상 변경 버튼</button>
+
+    <script>
+    const tBtn = document.getElementById("toggleBtn");
+    let isActive = false; // 2. 상태를 저장할 변수 선언
+
+    // 3. 버튼을 '클릭'했을 때 실행되도록 이벤트 리스너 추가
+    tBtn.addEventListener('click', () => {
+        if (isActive) {
+            // 원래 상태로 복원 (tBtn으로 이름 통일)
+            tBtn.style.backgroundColor = '';
+            tBtn.style.color = '';
+            tBtn.style.transform = '';
+        } else {
+            // 활성화 상태로 변경
+            tBtn.style.backgroundColor = 'purple';
+            tBtn.style.color = 'white';
+            tBtn.style.transform = 'scale(1.1)';
+        }
+        isActive = !isActive; // 상태 반전
+    });
+    </script>
+</body>
+</html>
